@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upcoming Events</h2>
+<ul>
+    {% for event in events %}
+    <li>
+        <a href="{{ url_for('event_detail', event_id=event.id) }}">
+            {{ event.title }} - {{ event.date }}
+        </a>
+        <a href="{{ url_for('delete_event', event_id=event.id) }}" class="delete">❌</a>
+    </li>
+    {% else %}
+    <p>No events yet. Create one!</p>
+    {% endfor %}
+</ul>
+{% endblock %}
